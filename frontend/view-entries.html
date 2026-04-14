@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View entries &mdash; HTML Time Tracker</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body data-api-base-url="">
+  <header class="app-header">
+    <h1>View entries</h1>
+    <nav class="nav-links">
+      <a href="/frontend/index.html">Home</a>
+      <a href="/frontend/log-time.html">Log time</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Filters</h2>
+      <form id="entries-filter-form" class="filters" novalidate>
+        <div class="form-row inline">
+          <label for="filter-date">Date</label>
+          <input type="date" id="filter-date" name="date" />
+        </div>
+        <div class="form-row inline">
+          <label for="filter-person">Person</label>
+          <input type="text" id="filter-person" name="person" placeholder="e.g. Alice Johnson" />
+        </div>
+        <div class="actions inline-actions">
+          <button type="submit" class="btn primary">Apply filters</button>
+          <button type="button" id="clear-filters" class="btn">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>Entries</h2>
+        <span id="entries-count" class="muted"></span>
+      </div>
+      <div id="entries-status" class="status" role="status" aria-live="polite"></div>
+      <div class="table-wrapper">
+        <table class="entries-table" aria-describedby="entries-status entries-count">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Person</th>
+              <th scope="col">Team</th>
+              <th scope="col">Description</th>
+              <th scope="col">Hours</th>
+            </tr>
+          </thead>
+          <tbody id="entries-tbody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>HTML Time Tracker &middot; Internal demo app</p>
+  </footer>
+
+  <script src="/frontend/app.js"></script>
+</body>
+</html>
